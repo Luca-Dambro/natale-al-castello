@@ -1,0 +1,19 @@
+.cc-scene{position:relative;isolation:isolate;width:100%;height:100%;min-height:16rem;overflow:hidden;background:#263046;color:#fff2d9;font-family:system-ui,sans-serif}
+.cc-scene canvas{display:block;width:100%;height:100%;touch-action:none;outline-offset:-4px}
+.cc-scene::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(180deg,#0c111e70,transparent 18%,transparent 72%,#14132391)}
+.cc-label,.cc-exit,.cc-point,.cc-controls{position:absolute;z-index:2;box-sizing:border-box}
+.cc-label{display:flex;align-items:center;gap:.55rem;top:max(.8rem,env(safe-area-inset-top));left:1rem;max-width:calc(100% - 6.4rem);font:500 clamp(1.05rem,3.6vw,1.55rem)/1.2 Georgia,serif;text-shadow:0 1px 5px #18111c,0 0 8px #18111c}
+.cc-leaf{color:#f5d38b;font-size:1.45rem}
+.cc-scene button{appearance:none;cursor:pointer;min-height:44px;margin:0;font:500 .95rem/1.2 system-ui,sans-serif;letter-spacing:.01em}
+.cc-exit,.cc-point{border:1px solid #ddc3949c;background:#202430df;color:#fff1d4}
+.cc-exit{top:max(.65rem,env(safe-area-inset-top));right:1rem;padding:.45rem .95rem;border-radius:3rem}
+.cc-point{transform:translate(-50%,-100%);border-radius:2rem;white-space:nowrap;padding:.55rem .9rem;box-shadow:0 2px 12px #12121b52}
+.cc-point::after{content:"";position:absolute;left:50%;top:100%;height:.75rem;width:1px;background:#f2deb4}
+.cc-scene [hidden]{display:none!important}
+.cc-controls{inset:auto 0 max(1rem,env(safe-area-inset-bottom)) 0;display:flex;align-items:center;flex-direction:column;gap:.5rem;padding:0 .65rem;pointer-events:none}
+.cc-info{font:400 .85rem/1.45 system-ui,sans-serif;text-align:center;margin:0;color:#fff5e3;text-shadow:0 1px 4px #18111c,0 0 8px #18111c;max-width:34rem}
+.cc-go{pointer-events:auto;border-radius:3rem;border:1px solid #d6b577;background:#f1dcb4;color:#35271b;padding:.8rem 1.45rem;box-shadow:0 3px 15px #16131c53}
+.cc-scene button:focus-visible,.cc-scene canvas:focus-visible{outline:3px solid white;outline-offset:-3px}
+.cc-flat canvas{visibility:hidden}
+.cc-flat{background:radial-gradient(ellipse at 50% 45%,#bdac8c,#555b72 42%,#25364a 86%)}
+.cc-flat[data-room="2"]{background:repeating-linear-gradient(90deg,transparent 0 13%,#563c32 13% 15%),radial-gradient(ellipse at 50% 45%,#dbba78,#8e5e48 55%,#3e3039)}

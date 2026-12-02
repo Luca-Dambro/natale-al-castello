@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101c31">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Natale al castello</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/touch.png">
+  <link rel="icon" href="./assets/touch.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="home" class="cover">
+  <div class="cover-art solar-scene"><canvas id="cover-sky" class="cover-picture sunlit" aria-hidden="true"></canvas></div><div class="cover-shade"></div>
+  <div class="cover-layout">
+    <header class="mast"><span class="sigil" aria-hidden="true">✧</span> Calendario dell’Avvento
+      <button class="icon-button" id="help" aria-label="Informazioni e installazione">i</button>
+    </header>
+    <section class="title-block">
+      <div class="rule"><span></span>✦<span></span></div>
+      <p class="edition">DICEMBRE 2026</p>
+      <h1>Natale <em>al</em><br>castello</h1>
+      <button class="gold" id="begin">Esplora il sentiero</button>
+    </section>
+    <footer class="cover-foot"><span class="timeplace"><b id="phase"></b> · Roma <time id="rome-time"></time></span><span><span id="count">0</span> / 25 caselle</span></footer>
+  </div>
+</main>
+<main id="map" hidden>
+  <header class="bar"><button class="back" id="home-link" aria-label="Torna alla copertina">‹</button><span>Il sentiero</span><button class="text-button" id="map-index">Tappe</button></header>
+  <div class="trail-stage" id="trail-stage" tabindex="0" role="group" aria-label="Passeggiata verso il castello" aria-describedby="walk-instructions">
+    <div class="trail-light solar-scene"><canvas class="sunlit" id="trail-world" aria-hidden="true"></canvas></div>
+    <div id="trail-pins"></div>
+  </div>
+  <footer class="trail-footer">
+    <div class="chapter-meter" aria-hidden="true"></div>
+    <div class="walk-hud">
+      <div class="walk-stick" id="walk-stick" aria-hidden="true"><i></i></div>
+      <div class="walk-detail">
+        <div class="trail-meta"><span id="map-area"></span><span id="map-state"></span></div>
+        <h2 id="stop-name" aria-live="polite" aria-atomic="true"></h2>
+        <button class="walk-action" id="inspect-stop">Osserva</button>
+      </div>
+    </div>
+    <p id="walk-instructions"><span class="touch-guide">Tieni premuto il sentiero per camminare. Usa la leva per tornare indietro.</span><span class="key-guide">Cammina con WASD o con le frecce. Puoi anche tenere premuto sul sentiero.</span></p>
+  </footer>
+</main>
+<main id="lake" hidden>
+  <header class="bar"><button class="back" id="leave-lake" aria-label="Torna al giardino">‹</button><span>Il lago ghiacciato</span></header>
+  <div id="bank-stage" class="trail-stage" role="group" tabindex="0" aria-label="Sentiero dalla riva al pontile">
+    <div id="bank-art"><div class="bank-light solar-scene"><img class="sunlit" id="bank-image" alt="Un piccolo pontile sul lago ghiacciato. Uno scrigno blu riposa accanto a una lanterna."><canvas id="bank-sky" class="sunlit" aria-hidden="true"></canvas></div><button id="bank-chest" class="pin" aria-label="Raggiungi lo scrigno"><span>14</span></button></div>
+  </div>
+  <footer class="trail-footer">
+    <div class="walk-hud">
+      <div class="walk-stick" id="bank-stick" aria-hidden="true"><i></i></div>
+      <div class="walk-detail"><div class="trail-meta"><span>14 dicembre</span><span id="bank-state"></span></div>
+        <h2>Lo scrigno sul lago</h2><button class="walk-action" id="bank-action">Cammina fino al pontile</button></div>
+    </div>
+  </footer>
+</main>
+<main id="room" hidden></main>
+<main id="castle" hidden></main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="snow-turn" hidden aria-hidden="true"><div class="snow-page"></div></div>
+<dialog id="sheet" aria-labelledby="sheet-title"><button id="dismiss" aria-label="Chiudi" class="close">×</button><p class="kicker" id="sheet-kicker"></p><h2 id="sheet-title"></h2><div id="sheet-body"></div><div id="sheet-actions"></div></dialog>
+<script type="module" src="./app.js"></script>
+</body></html>

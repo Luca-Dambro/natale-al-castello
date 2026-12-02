@@ -1,0 +1,56 @@
+:root{color-scheme:dark;--ink:#0e1a2d;--cream:#fff3d9;--gold:#e7c98b;--exposure:1;font:16px/1.45 "Avenir Next",Avenir,system-ui,sans-serif;background:var(--ink);color:var(--cream)}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;color:inherit;cursor:pointer}button:focus-visible{outline:3px solid #fff5be;outline-offset:3px}main[hidden],[hidden]{display:none!important}
+main{position:relative;height:100vh;height:100dvh;overflow:hidden}.cover{isolation:isolate;background:#152239}.cover-art,.cover-shade,.cover-layout{position:absolute;inset:0}.cover-picture{position:absolute;inset:0;background:url(./assets/castello.jpg) center 33% / cover no-repeat}.cover-shade{background:linear-gradient(0deg,rgba(8,19,35,.98),rgba(10,21,38,.72) 22%,transparent 66%),linear-gradient(180deg,#13213d9e,transparent 16%)}.cover-layout{z-index:2;display:flex;flex-direction:column;max-width:1600px;margin:auto;padding:max(20px,env(safe-area-inset-top)) clamp(24px,6vw,100px) max(19px,env(safe-area-inset-bottom))}
+.mast,.cover-foot,.bar{display:flex;align-items:center}.mast{gap:10px;font:italic 1.15rem Georgia,serif;text-shadow:0 1px 5px #101824}.sigil{font-size:2rem;color:var(--gold)}.icon-button,.close,.back{background:#1020379e;border:1px solid #fff2d34d;border-radius:50%;display:grid;place-items:center;width:44px;height:44px}.icon-button{margin-left:auto;font:italic 1.1rem Georgia}.title-block{margin-top:auto;padding:28px 0}.rule{display:flex;gap:8px;align-items:center;color:var(--gold);font-size:.84rem}.rule span{width:32px;height:1px;background:var(--gold)}.edition,.kicker{font-size:.8rem;letter-spacing:.23em;color:#f2d69e;font-weight:650}.edition{margin:14px 0 10px}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400}h1{font-size:clamp(4.05rem,10.5vw,8.8rem);line-height:.88;letter-spacing:-.065em;margin:0 0 28px}h1 em{font-weight:400;color:#f6dba7;font-size:.73em}.gold{background:#f1d49a;border:1px solid #ffe5b4;border-radius:50px;color:#261e17;font-weight:650;padding:13px 26px}.cover-foot{border-top:1px solid #f7e8c048;padding-top:13px;justify-content:space-between;font-size:.88rem;color:#eee1c9}.cover-foot b{font-weight:500}.timeplace::before{content:'✧';color:var(--gold);margin-right:7px}
+.bar{position:absolute;z-index:4;left:0;right:0;top:0;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 13px;background:linear-gradient(#0e182df5,#0e182dbb,transparent);font:1.32rem Georgia,serif;text-shadow:0 1px 3px #000}.back{font:2rem/1 Georgia}.text-button{border:1px solid #efdfb366;border-radius:30px;background:#152239d9;margin-left:auto;padding:9px 17px;font:500 .94rem system-ui}.pin{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;background:none;border:0;z-index:2;padding:0;display:grid;place-items:center;line-height:1}.pin span{background:#253149e8;border:1px solid #d4b87e;border-radius:50% 50% 44% 44%;min-width:32px;height:32px;display:grid;place-items:center;color:#fff0ce;font:600 1rem Georgia;box-shadow:0 2px 6px #10162380}.pin.ready span,.pin.house span{background:#f7dc9f;color:#2d2116;box-shadow:0 0 12px #ffe4a2}.pin.opened span{background:#3f514b}.pin.door span{border-radius:8px}#snow{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:1}
+dialog{max-width:min(440px,calc(100% - 30px));max-height:80dvh;overflow:auto;background:#152438;color:var(--cream);border:1px solid #baa47680;border-radius:18px;padding:30px;width:440px;box-shadow:0 20px 80px #070f1c99}dialog::backdrop{background:#050d1cd9}.close{float:right;margin:-12px -12px 4px 8px;font-size:1.4rem}.kicker{margin:0 0 8px}h2{font-size:2rem;line-height:1.1;margin:0 0 15px}#sheet-body{color:#e3dfd7}#sheet-actions{display:grid;gap:9px;margin-top:16px}#sheet-actions:empty{display:none}.row{border:1px solid #d1b98855;background:#22344a;padding:12px 15px;text-align:left;border-radius:9px}
+@media(min-aspect-ratio:1/1){.cover-art{left:27%}.cover-picture{background-position:50% 38%;background-size:cover}.cover-shade{background:linear-gradient(90deg,#101d31 10%,#101d31f0 27%,#101d3150 62%,transparent 84%),linear-gradient(0deg,#0a182ce0,transparent 25%)}.title-block{margin:auto 0;padding:6vh 0 2vh}h1{font-size:clamp(4rem,8.6vw,9rem)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Outdoor controls stay over the scene, leaving the snow path open to touch. */
+#map{isolation:isolate;background:var(--ink)}
+.trail-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-touch-callout:none;cursor:crosshair}
+#trail-world,#trail-pins{position:absolute;inset:0;width:100%;height:100%;display:block}
+#trail-pins{pointer-events:none}
+#trail-pins button{pointer-events:auto}
+#trail-pins .pin{will-change:transform;left:0;top:0}
+.trail-footer{position:absolute;z-index:3;bottom:0;left:0;right:0;background:linear-gradient(transparent,#101c2ee8 26%,#101c2ef5);padding:29px max(20px,calc((100vw - 760px)/2)) max(10px,env(safe-area-inset-bottom));pointer-events:none}
+.walk-hud{display:flex;align-items:center;gap:18px;margin-top:10px}
+.walk-detail{flex:1;min-width:0}
+.trail-meta{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:#e6d4ae;font-size:.86rem}
+.trail-footer h2{font-size:clamp(1.3rem,4.8vw,2rem);margin:2px 0 3px}
+.walk-stick{touch-action:none;pointer-events:auto;user-select:none;flex:none;height:78px;width:78px;border-radius:50%;border:1px solid #efd59caa;background:radial-gradient(circle,#1b3349bb 31%,#152436dd 61%,#aba08845 66%,#172638cf 69%);display:grid;place-items:center}
+.walk-stick i{width:35px;height:35px;border-radius:50%;border:1px solid #efd6a2;background:radial-gradient(at 35% 25%,#f6deb3,#ad8b62);transform:translate(var(--dx,0),var(--dy,0));box-shadow:0 4px 10px #10203499}
+.walk-action{pointer-events:auto;min-height:44px;padding:6px 16px;border:1px solid #e6c9939c;border-radius:24px;background:#263749;color:#ffedc9;font-size:.94rem}
+#walk-instructions{font-size:.84rem;color:#e2dfd8;margin:8px 0 0;text-align:center}
+.key-guide{display:none}
+@media(pointer:fine){.touch-guide{display:none}.key-guide{display:inline}}
+.chapter-meter{height:2px;background:#ffffff39;border-radius:2px}
+.chapter-meter:before{content:'';display:block;height:100%;width:var(--progress,0%);background:linear-gradient(90deg,#b79865,#ffe4ad)}
+.pin.active-stop span{outline:1px solid #fff1c688;outline-offset:3px}
+.pin.house span{min-width:38px}
+@media(max-height:490px){.trail-footer{padding-top:10px}.walk-hud{margin-top:4px}.walk-stick{width:54px;height:54px}.walk-detail{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center}.trail-meta{grid-row:1;justify-content:flex-start;gap:12px}.walk-action{grid-column:2;grid-row:1/3}#walk-instructions{margin-top:2px}}
+#snow-turn{position:fixed;inset:0;overflow:hidden;z-index:12;pointer-events:none;contain:strict}
+.snow-page{position:absolute;top:-14%;bottom:-14%;left:-40%;width:180%;will-change:transform;transform:translateX(85%);background-color:#edf3f6;
+  background-image:radial-gradient(ellipse at 26% 20%,#fff9 2%,transparent 41%),radial-gradient(ellipse at 70% 70%,#b5c8d77a,transparent 44%),var(--grain,none);
+  mask-image:linear-gradient(96deg,transparent,#0008 7%,#000 17%,#000 82%,#0008 93%,transparent);-webkit-mask-image:linear-gradient(96deg,transparent,#0008 7%,#000 17%,#000 82%,#0008 93%,transparent)}
+.snow-page:before,.snow-page:after{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse,#fff 17%,transparent 34%),radial-gradient(ellipse,#fff9 8%,transparent 26%);background-size:31px 39px,57px 53px;background-position:9px 16px,21px 31px;opacity:.52}
+.snow-page:after{background-size:17px 21px,65px 73px;opacity:.36;transform:rotate(-5deg)}
+
+#lake{isolation:isolate;background:#8293a9}
+#bank-art{position:absolute;top:0;left:0;transform-origin:0 0}
+#bank-image{display:block;width:100%;height:100%;pointer-events:none}
+#bank-chest{left:49.5%;top:66%}
+#bank-chest span{position:absolute;bottom:80%;background:#1c3048d9}
+#bank-chest.ready span{background:#f7dc9f}
+
+/* Light the illustrations below the controls. The upper sky and the strip near
+   the horizon have different colours at the same solar elevation. */
+.solar-scene{isolation:isolate;pointer-events:none}
+.trail-light,.bank-light{position:absolute;inset:0}
+.sunlit{filter:brightness(var(--exposure))}
+#cover-sky,#bank-sky{width:100%;height:100%;display:block}
+#cover-sky{object-fit:cover;object-position:center 33%}
+#bank-sky{position:absolute;inset:0}
+@media(min-aspect-ratio:1/1){#cover-sky{object-position:50% 38%}}
+
+#sheet-body iframe{display:block;width:100%;height:min(55dvh,520px);border:0;border-radius:10px;background:#fff}

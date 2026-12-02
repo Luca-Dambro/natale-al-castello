@@ -1,0 +1,16 @@
+.cottage{position:relative;width:100%;height:100%;min-height:14rem;background:#654833;isolation:isolate}
+.cottage canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+.cottage canvas:active{cursor:grabbing}
+.ct-hud{position:absolute;z-index:2;inset:auto 0 0;pointer-events:none;padding:38px 12px max(12px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,#231911cb)}
+.ct-hud p{font:400 .86rem/1.4 system-ui,sans-serif;color:#fff1d9;margin:7px 0 0;text-shadow:0 1px 4px #1d1410}
+.ct-actions{display:flex;align-items:center;justify-content:center;gap:9px}
+.ct-actions button,.ct-marker{appearance:none;pointer-events:auto;cursor:pointer;color:#fff1d4;background:#332e2ce8;border:1px solid #e5c790b8;min-height:44px;border-radius:30px;font:500 .92rem/1.25 system-ui,sans-serif;padding:8px 14px}
+.ct-actions .ct-guide{background:#eed3a2;color:#30241c;border-color:#ffe5b4;font-weight:650}
+.ct-actions .ct-turn{font:1.5rem/1 Georgia;width:44px;padding:0}
+.ct-marker{position:absolute;transform:translate(-50%,-50%);padding:0;min-width:44px;box-shadow:0 1px 6px #2b190d66}
+.ct-marker[data-state="Da aprire"]{background:#f4d796;color:#362920;box-shadow:0 0 14px #ffdd85}
+.ct-marker#room-object{transform:translate(-50%,calc(-100% - 12px))}
+.ct-marker#room-object::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:#ffe4a6;box-shadow:0 0 2px #422417}
+.ct-marker.ct-door{width:auto;padding:6px 12px}
+.ct-header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:max(12px,env(safe-area-inset-top)) 14px 24px;color:#fff3dd;font:1.17rem Georgia,serif;background:linear-gradient(#231911ba,transparent);pointer-events:none;text-shadow:0 1px 4px #382513}
+.ct-exit{pointer-events:auto;min-width:52px;min-height:44px;padding:7px 12px;border-radius:24px;border:1px solid #ebd6ae9c;background:#332d29d9;color:#fff0d5;font:.94rem system-ui}

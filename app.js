@@ -295,6 +295,19 @@ async function reveal(day,title,buttons=[]) {
     const frame=document.createElement('iframe');
     frame.title='Sorpresa del '+day+' dicembre';
     frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+    if(day===3){
+      window.addEventListener('message',event=>{
+        if(event.source!==frame.contentWindow||!frame.isConnected)return;
+        const key='natale-2026:orario-03';
+        try{
+          if(event.data?.type==='leggi-ora-03'){
+            frame.contentWindow.postMessage({type:'ora-03-salvata',time:localStorage.getItem(key)},'*');
+          }else if(event.data?.type==='salva-ora-03' && typeof event.data.time==='string' && /^(22:[0-5]\d|23:00)$/.test(event.data.time)){
+            localStorage.setItem(key,event.data.time);
+          }
+        }catch{}
+      },{signal:request.signal});
+    }
     frame.srcdoc=gift;
     $('sheet-body').replaceChildren(frame);
     record(day);

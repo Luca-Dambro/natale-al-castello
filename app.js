@@ -1,3 +1,4 @@
+import { apriRicordo } from './ricordo.js';
 import { loadSurprise } from './surprises.js';
 import { createWinterSky, mountSkyPainting } from './sky.js';
 import { createLakeshore } from './lakeshore.js';
@@ -292,6 +293,13 @@ async function reveal(day,title,buttons=[]) {
     const gift=await loadSurprise(day,request.signal);
     if(request.signal.aborted||!$('sheet').open)return;
     if(!gift){sheet(heading,title,'La sorpresa è ancora in preparazione.',buttons);return;}
+    if(gift.includes('id="ricordo-cifrato"')){
+      const packet=new DOMParser().parseFromString(gift,'text/html').getElementById('ricordo-cifrato');
+      if(packet){
+        apriRicordo($('sheet-body'),JSON.parse(packet.textContent),day,request.signal,()=>record(day));
+        return;
+      }
+    }
     const frame=document.createElement('iframe');
     frame.title='Sorpresa del '+day+' dicembre';
     frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');

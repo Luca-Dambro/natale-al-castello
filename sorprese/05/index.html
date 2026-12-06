@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ne prendiamo un’altra?</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#332421;color:#fff4db;font-family:Georgia,serif}
+main{width:min(100%,520px);margin:auto;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(to bottom,#142b35 0%,#324553 47%,#80573e 47.5%,#382720 100%);padding:16px 10px 24px;min-height:100vh}
+.window{position:absolute;inset:0 10% 51%;z-index:-1;background:linear-gradient(#10283c99,#14263496),url('../../assets/castello.jpg') center 40%/cover;border-inline:6px solid #5a4839;box-shadow:inset 0 0 35px #0f202c}
+.window:before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle,#fff9 1px,transparent 2px),radial-gradient(circle,#fff8 1.5px,transparent 2.5px);background-size:39px 47px,71px 83px;animation:snow 11s linear infinite}
+@keyframes snow{to{background-position:0 141px,0 166px}}
+h1{font-size:clamp(23px,7vw,37px);font-weight:normal;font-style:italic;margin:0;text-shadow:0 2px 6px #13242e}
+.scene{position:relative;width:min(100%,360px);height:188px;margin:0 auto}
+.cup{--glaze:#668579;position:absolute;background:linear-gradient(100deg,#50423c,var(--glaze) 24%,var(--glaze) 67%,#75635a);width:38%;height:62px;border-radius:48% 48% 37% 37%;box-shadow:0 8px 0 -3px #31241f,0 12px 0 5px var(--glaze),0 17px 7px 4px #21181199}
+.cup:before{content:'';position:absolute;left:-18%;top:12%;width:32%;height:53%;border:7px solid var(--glaze);border-radius:50%;z-index:-1}
+.far{left:10%;top:78px;transform:rotate(-8deg) scale(.86)}
+.near{--glaze:#ba6959;right:9%;top:108px;transform:rotate(7deg)}
+.near:before{left:auto;right:-18%}
+.drink{position:absolute;top:0;left:2%;width:96%;height:58%;border:4px solid #e6cab0;border-radius:50%;background:radial-gradient(ellipse at 42% 28%,#81513b,#46241d 72%);box-shadow:inset 0 3px 5px #271712}
+.cream{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#swirl{stroke-dasharray:1;stroke-dashoffset:.85;transition:stroke-dashoffset .15s}
+#spoon{position:absolute;width:6px;height:53px;bottom:48%;left:58%;background:linear-gradient(90deg,#96765b,#fce7bf,#a28e78);border-radius:80%;transform-origin:bottom;transform:rotate(30deg);box-shadow:2px 1px 3px #301d173d}
+#stir{position:absolute;inset:-12% -4% -18%;border:0;border-radius:44%;background:transparent;touch-action:none;cursor:pointer}
+#steam{position:absolute;left:23%;top:0;width:54%;height:108px;overflow:visible;pointer-events:none}
+#steam path{fill:none;stroke:#fff2da;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.85}
+.ready #steam path{stroke-dashoffset:0;transition:stroke-dashoffset 1.4s ease}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #ffe4a0;outline-offset:3px}
+#hint{margin:6px 0;font-style:italic;color:#fff1dc}
+#slip,article{color:#573526;background:#fff0d3;border:0;box-shadow:0 4px 12px #23151266}
+#slip{position:relative;display:block;margin:-9px 11% 0 auto;padding:10px 18px;font:14px ui-monospace,monospace;transform:rotate(-5deg);animation:slide .55s ease-out both}
+@keyframes slide{from{opacity:0;translate:0 -12px}}
+article{width:min(90%,310px);margin:8px auto 0;padding:17px 6px;transform:rotate(-2deg);border-block:2px dashed #b39574;font:italic clamp(18px,5.7vw,24px)/1.45 'Snell Roundhand','Bradley Hand',Georgia,serif}
+[hidden],#slip[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="window" aria-hidden="true"></div>
+<h1>Ne prendiamo un’altra?</h1>
+<div class="scene">
+<div class="cup far" aria-hidden="true"><div class="drink"></div></div>
+<div class="cup near"><div class="drink"><svg class="cream" viewBox="0 0 100 40" aria-hidden="true"><path id="swirl" pathLength="1" d="M50 20c1-3 9-2 8 1-2 5-18 4-20-2-2-8 26-11 34-3 11 11-27 21-48 11" fill="none" stroke="#efc799" stroke-width="2.6" stroke-linecap="round"/></svg></div><i id="spoon" aria-hidden="true"></i><button id="stir" aria-label="Mescola la cioccolata" aria-describedby="hint"></button></div>
+<svg id="steam" viewBox="0 0 150 110" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 92Q43 69 20 57C0 42 17 26 33 33C24 10 54 2 72 26C92 1 124 12 113 37Q106 54 73 72Q44 54 33 33"/><path pathLength="1" d="M131 110Q111 96 128 81Q144 64 122 58Q104 55 113 37"/></svg>
+</div>
+<p id="hint">Dai una mescolata</p>
+<button id="slip" hidden>Apri lo scontrino</button>
+<article id="note" hidden tabindex="-1">Una cioccolata calda con te<br>e per me è già Natale. ❤️</article>
+</main>
+<script>
+const stir = document.querySelector('#stir');
+const slip = document.querySelector('#slip');
+const scene = document.querySelector('.scene');
+const note = document.querySelector('#note');
+let previousPoint;
+let progress = 0;
+function mix(amount) {
+  progress = Math.min(1, progress + amount);
+  document.querySelector('#swirl').style.strokeDashoffset = .85 * (1 - progress);
+  document.querySelector('#spoon').style.transform = 'rotate(' + (30 + 26 * Math.sin(progress * Math.PI * 4)) + 'deg)';
+  if (progress === 1 && !stir.disabled) {
+    scene.classList.add('ready');
+    stir.disabled = true;
+    document.querySelector('#hint').hidden = true;
+    slip.hidden = false;
+    slip.focus({preventScroll:true});
+  }
+}
+stir.onpointerdown = event => {
+  stir.setPointerCapture(event.pointerId);
+  previousPoint = {x:event.clientX, y:event.clientY};
+};
+stir.onpointermove = event => {
+  if (!previousPoint || !stir.hasPointerCapture(event.pointerId)) return;
+  mix(Math.hypot(event.clientX - previousPoint.x, event.clientY - previousPoint.y) / 135);
+  previousPoint = {x:event.clientX, y:event.clientY};
+};
+stir.onlostpointercapture = () => { previousPoint = null; };
+stir.onclick = () => mix(1);
+slip.onclick = () => {
+  slip.hidden = true;
+  note.hidden = false;
+  note.focus();
+};
+</script>
+</body></html>

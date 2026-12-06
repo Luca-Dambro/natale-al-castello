@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un biglietto per il tuo viaggio</title>
+<style>
+* { box-sizing: border-box }
+body {
+  margin: 0; min-height: 100vh; display: grid; align-content: center;
+  padding: clamp(12px,4vw,25px); color: #382d29; background-color: #16362e;
+  background-image: radial-gradient(circle at 8px 9px,#e6d6a86b 1px,transparent 1.5px),
+    radial-gradient(circle at 20px 19px,#faf0dc40 1px,transparent 1.5px);
+  background-size: 41px 53px,67px 71px;
+  font-family: Baskerville, Georgia, serif;
+}
+.ticket { width: min(100%,410px); margin: auto; padding: 5px;
+  background: repeating-linear-gradient(135deg,#853840 0 8px,#eee2c9 8px 16px,#355c4b 16px 24px,#eee2c9 24px 32px);
+  border-radius: 3px; box-shadow: 0 6px 18px #091c1899 }
+.paper { background: #fff4dc; border: 1px solid #d5bd90; padding: clamp(14px,5vw,25px) }
+header { display: grid; grid-template-columns: minmax(0,1fr) 58px; gap: 12px; align-items: start;
+  padding-bottom: 15px; border-bottom: 3px double #b8a47f }
+time { font: 600 .7rem system-ui,sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #72424a }
+h1 { margin: 7px 0 0; font-size: clamp(28px,9vw,42px); font-weight: normal;
+  line-height: .98; letter-spacing: -.035em; color: #23483c }
+.stamp { display: grid; place-items: center; transform: rotate(7deg); position: relative; width: 54px; height: 65px;
+  background: #315746; color: #f9edc9; border: 3px dotted #fff4dc; outline: 1px solid #bba67c }
+.stamp::before { content: ''; position: absolute; inset: 3px; border: 1px solid #baae88 }
+.tree { position: relative; width: 31px; height: 42px; background: currentColor;
+  clip-path: polygon(50% 0,68% 28%,60% 26%,84% 53%,70% 50%,100% 80%,55% 78%,55% 100%,45% 100%,45% 78%,0 80%,31% 50%,16% 53%,40% 26%,32% 28%) }
+summary { display: flex; align-items: center; gap: 10px; min-height: 48px; color: #772f40;
+  cursor: pointer; font: italic 1.25rem Baskerville,Georgia,serif; list-style: none }
+summary::-webkit-details-marker { display:none }
+summary::before { content: '✦'; color: #956b30; font: 1rem Georgia,serif }
+summary::after { content: ''; width: 8px; height: 8px; margin-left: auto;
+  border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+details[open] summary::after { transform: rotate(225deg) }
+section { border-top: 1px dashed #cdb993; padding-top: 4px }
+p { font: italic clamp(20px,5.6vw,24px)/1.4 Baskerville,Georgia,serif; margin: 12px 0; color: #3e352f }
+p:last-of-type { font: normal clamp(25px,7vw,32px)/1.22 'Snell Roundhand','Segoe Script','Apple Chancery',cursive;
+  color: #822f42; margin-bottom: 19px }
+a { display: inline-flex; min-height: 44px; align-items: center; padding: 9px 16px; border-radius: 4px; background: #234c3d; color: #fff5da; text-decoration: none; font: 600 .94rem system-ui,sans-serif }
+:focus-visible { outline: 3px solid #ab7838; outline-offset: 2px }
+</style>
+</head>
+<body>
+<main class="ticket">
+<div class="paper">
+<header><div><time datetime="2026-12-06">6 dicembre</time><h1>Biglietto di viaggio</h1></div><span class="stamp" aria-hidden="true"><i class="tree"></i></span></header>
+<details>
+<summary>La tua dedica</summary>
+<section aria-label="Dedica musicale">
+<p>Per il tuo viaggetto di oggi ho scelto una canzone che ti tenga compagnia lungo la strada.</p>
+<p>Quando parte, pensami, mi raccomando. ❤️</p>
+<a href="https://open.spotify.com/intl-it/track/7ItTMytYO4hyglSAn2C9xE?si=25c6a077899d41fc" target="_blank" rel="noopener noreferrer">Ascolta su Spotify ♫</a>
+</section>
+</details>
+</div>
+</main>
+</body>
+</html>

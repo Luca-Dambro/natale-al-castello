@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Un giro tra le luci</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#112537;color:#fff4d8;font-family:Georgia,serif}
+main{width:min(100%,560px);margin:auto;text-align:center;padding:10px}
+.postcard{position:relative;overflow:hidden;border:1px solid #ac9367;border-radius:4px;background:#1a3043}
+canvas{display:block;width:100%;height:auto}
+button{min-height:44px;padding:8px 17px;border-radius:24px;border:1px solid #e6bf78;background:#731f33;color:#fff5da;font:italic 18px Georgia,serif;cursor:pointer}
+button:focus-visible,article:focus-visible{outline:3px solid #f6bf55;outline-offset:-3px}
+#start{position:absolute;left:50%;top:33%;transform:translateX(-50%);white-space:nowrap;box-shadow:0 3px 12px #112537}
+article{position:relative;width:min(95%,370px);margin:-12% auto 5px;padding:14px 18px;color:#422f32;background:#fff2d6;box-shadow:0 6px 16px #0e1c2a99;border:4px double #b49768;animation:arrive .65s ease-out both}
+h1{font:600 .72rem system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#783046;margin:0 0 9px}
+p{margin:6px 0;font:italic clamp(18px,4.7vw,22px)/1.3 Georgia,serif}
+@keyframes arrive{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style>
+</head>
+<body><main>
+<div class="postcard"><canvas width="600" height="490" role="img" aria-label="Una città innevata vista dall’alto, con una giostra e un albero illuminato nella piazza."></canvas>
+<button id="start" type="button">Tocca la slitta</button></div>
+<article id="ticket" hidden tabindex="-1"><h1>Biglietto valido per due</h1>
+<p>Hai vinto un giretto in carrozza per vedere le luci di Natale in città.</p>
+<p>La carrozza ha quattro ruote, il cocchiere sono io e il posto accanto al mio è tuo. ❤️</p></article>
+</main><script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d');
+const start=document.querySelector('#start'), ticket=document.querySelector('#ticket');
+function polygon(points,color){
+  ctx.fillStyle=color;ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.closePath();ctx.fill();
+}
+function dot(x,y,r,color){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+}
+function line(points,color,width){
+  ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();
+}
+// The sleigh leaves the square at the notch and returns to it from the other side.
+const route=[];
+const turns=[[300,141],[267,102],[215,75],[159,80],[112,110],[90,155],[96,203],[121,245],[166,291],[219,338],[268,381],[300,412],[333,380],[385,335],[435,289],[482,239],[506,191],[506,146],[483,105],[439,80],[386,76],[340,102]];
+for(let i=0;i<turns.length;i++){
+  const at=n=>turns[(i+n+turns.length)%turns.length];
+  const [a,b,c,d]=[-1,0,1,2].map(at);
+  for(let n=0;n<16;n++){const t=n/16;
+    route.push(b.map((v,k)=>(2*v+(-a[k]+c[k])*t+(2*a[k]-5*v+4*c[k]-d[k])*t*t+(-a[k]+3*v-3*c[k]+d[k])*t*t*t)/2));}
+}
+route.push(turns[0]);
+function house(x,y,s,warm){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  polygon([[-18,4],[12,12],[26,1],[-5,-6]],'#1b2c3b');
+  polygon([[-19,-10],[7,-3],[7,10],[-19,3]],warm?'#835d62':'#617281');
+  polygon([[7,-3],[20,-12],[20,1],[7,10]],'#425263');
+  polygon([[-23,-10],[-11,-24],[15,-17],[5,-2]],'#d9e3e1');
+  polygon([[5,-2],[15,-17],[24,-10],[14,-3]],'#9baeb9');
+  polygon([[-8,-21],[-8,-29],[-4,-28],[-4,-20]],'#886969');
+  for(const wx of [-14,-5]){ctx.fillStyle='#ffcf80';ctx.fillRect(wx,-7+(wx+14)*.23,4,5)}
+  dot(13,-3,1.8,'#ffd694');ctx.restore();
+}
+function pine(x,y,s,lit=false){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  line([[0,0],[0,-9]],'#624c46',3);
+  for(let k=0;k<3;k++){
+    const w=12-k*3,base=-4-k*7;
+    polygon([[-w,base],[0,base-17],[w,base]],'#234c4b');
+    polygon([[-w,base],[0,base-17],[3,base-11],[-3,base-7]],'#d2dfdb');
+    if(lit)for(let j=-1;j<=1;j++)dot(j*w*.53,base-2-Math.abs(j)*2,1.4,'#ffd674');
+  }
+  if(lit)dot(0,-36,2.1,'#ffec9e');ctx.restore();
+}
+function carousel(x,y){
+  ctx.save();ctx.translate(x,y);ctx.scale(1.25,1.25);
+  polygon([[-22,0],[0,-7],[22,0],[0,9]],'#bd8867');
+  for(const i of [-15,-5,6,16]){line([[i,-16],[i,0]],'#ffd588',1.5);dot(i,-4,2.5,'#fff0c4')}
+  for(let i=0;i<6;i++)polygon([[0,-32],[-24+i*8,-15+Math.sin(i*Math.PI/6)*4],[-16+i*8,-15+Math.sin((i+1)*Math.PI/6)*4]],i%2?'#eedabc':'#a94854');
+  dot(0,-34,2,'#ffdd8f');ctx.restore();
+}
+const backdrop=document.createElement('canvas');
+function town(){
+ const sky=ctx.createLinearGradient(0,0,0,490);sky.addColorStop(0,'#1c344b');sky.addColorStop(1,'#718697');ctx.fillStyle=sky;ctx.fillRect(0,0,600,490);
+ for(let i=-500;i<650;i+=54)line([[i,0],[i+510,490]],'#9fb1b440',7);
+ for(let i=-50;i<1050;i+=75)line([[i,0],[i-560,490]],'#b2c1bf36',9);
+ for(let row=0;row<11;row++)for(let col=0;col<11;col++){
+   const x=col*61+(row%2)*23-18,y=row*49+12+Math.sin(col*7+row)*7;
+   if(route.some(([rx,ry])=>Math.hypot(rx-x,ry-y)<28)||Math.hypot((x-300)*.8,y-181)<74)continue;
+   if((col*3+row)%5===0)pine(x,y,.9);else house(x,y,.79+(col%3)*.10,(row+col)%3===0);
+ }
+ ctx.fillStyle='#899caa';ctx.beginPath();ctx.ellipse(300,183,68,31,0,0,Math.PI*2);ctx.fill();
+ pine(277,189,1.55,true);carousel(330,195);
+ for(let i=0;i<170;i++)dot((i*179)%599,(i*i*31+17)%489,.8,'#e1e6dd88');
+ backdrop.width=600;backdrop.height=490;backdrop.getContext('2d').drawImage(canvas,0,0);
+}
+function sleigh(x,y,angle){
+ ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+ line([[-15,8],[9,8],[15,5],[17,1]],'#ffe0a2',2);
+ line([[-9,7],[-8,2]],'#c18c54',2);line([[5,7],[6,2]],'#c18c54',2);
+ polygon([[-16,-10],[-10,-7],[-6,-2],[6,-2],[13,-7],[12,0],[7,4],[-8,4]],'#ab3448');
+ line([[-16,-10],[-10,-7],[-6,-2],[6,-2],[13,-7]],'#ffcc86',1.6);
+ ctx.restore();
+}
+function draw(progress){
+ ctx.clearRect(0,0,600,490);ctx.save();
+ const zoom=1+.09*(1-Math.max(0,(progress-.84)/.16));
+ ctx.translate(300,245);ctx.scale(zoom,zoom);ctx.translate(-300,-245);
+ ctx.drawImage(backdrop,0,0);
+ const index=Math.min(route.length-1,Math.floor(progress*(route.length-1)));
+ if(index>0){
+   ctx.shadowBlur=9;ctx.shadowColor='#ffc768';line(route.slice(0,index+1),'#ffdf94',3);ctx.shadowBlur=0;
+   for(let j=0;j<=index;j+=7)dot(...route[j],2.5,'#fff1c0');
+ }
+ const [x,y]=route[index],next=route[Math.min(index+1,route.length-1)];
+ sleigh(x,y,Math.atan2(next[1]-y,Math.abs(next[0]-x)||1)*.38);
+ ctx.restore();
+}
+town();draw(0);
+function begin(){
+ if(start.hidden)return;
+ start.hidden=true;
+ const duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:7800;
+ const since=performance.now();
+ function frame(now){
+   const progress=duration?Math.max(0,Math.min(1,(now-since)/duration)):1;
+   draw(progress);
+   if(progress<1){requestAnimationFrame(frame);return}
+   canvas.setAttribute('aria-label','La scia dorata della slitta forma un cuore sopra la città.');
+   ticket.hidden=false;ticket.focus();
+ }
+ requestAnimationFrame(frame);
+}
+start.addEventListener('click',begin);
+canvas.addEventListener('click',begin);
+</script></body></html>

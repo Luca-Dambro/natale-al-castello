@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo per te · 8 dicembre</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#332c39;background:#182638;font-family:Georgia,serif}
+main{width:min(100%,520px);margin:auto;text-align:center;padding:10px}
+.room{position:relative;isolation:isolate;width:100%;aspect-ratio:1.75;overflow:hidden;border:1px solid #aa9172;border-radius:12px;background:linear-gradient(180deg,#25334b,#443843 72%,#362c32)}
+.tv{position:absolute;top:10%;left:10%;width:30%;height:37%;border:5px solid #242128;border-radius:4px;background:#1a2535;transform:skewY(-3deg)}
+.tv:after{content:'';position:absolute;top:100%;left:36%;width:28%;height:5px;background:#342c30}
+.sofa{position:absolute;left:8%;top:48%;width:85%;height:45%;background:linear-gradient(#8f6668,#754c56);border:4px solid #674651;border-radius:24px 24px 8px 8px;box-shadow:0 6px 12px #160e2070}
+.sofa:before,.sofa:after{content:'';position:absolute;bottom:-2%;height:62%;width:11%;border-radius:8px;background:#a17673;border:2px solid #79535b}
+.sofa:before{left:-6%}.sofa:after{right:-6%}
+.blanket{position:absolute;left:20%;top:56%;width:37%;height:48%;transform:skew(-10deg);border-radius:4px;background-color:#587070;background-image:repeating-linear-gradient(90deg,transparent 0 11px,#aec1a994 12px 14px,transparent 15px 20px),repeating-linear-gradient(0deg,transparent 0 12px,#bfd0b07a 13px 15px,transparent 16px 21px);border-bottom:5px dotted #e6d1aa}
+.bottle{position:absolute;right:20%;top:55%;width:12%;height:30%;border-radius:38% 38% 28% 28%;background:repeating-linear-gradient(90deg,#ad6465 0 4px,#c97d79 5px 7px);transform:rotate(12deg);box-shadow:2px 3px 4px #513542}
+.bottle:before{content:'';position:absolute;left:30%;bottom:88%;width:40%;height:25%;border-radius:3px;background:#c5837a;border-top:4px solid #e6c6a9}
+.table{position:absolute;right:-4%;bottom:-5%;width:44%;height:26%;border-radius:50%;background:#a57552;border-bottom:7px solid #6f4839}
+.cup{position:absolute;right:20%;bottom:12%;width:10%;height:14%;background:#f1ddba;border-radius:10% 12% 35% 35%}
+.cup:before{content:'';position:absolute;inset:-8% 0 auto;height:29%;background:#c78d43;border:2px solid #f5e6cb;border-radius:50%}
+.cup:after{content:'';position:absolute;left:88%;top:12%;width:32%;height:43%;border:3px solid #f1ddba;border-radius:50%}
+.steam{position:absolute;bottom:115%;left:30%;width:30%;height:80%;border-left:2px solid #fbebd9;border-radius:60%;opacity:0}
+.plate{position:absolute;right:2%;bottom:5%;width:16%;height:10%;border-radius:50%;background:#eee0c4}
+.plate:before,.plate:after{content:'';position:absolute;bottom:28%;width:43%;height:85%;border-radius:50%;background:radial-gradient(circle at 30% 50%,#614037 1px,transparent 2px),radial-gradient(circle at 62% 35%,#614037 1px,transparent 2px),#cc995d}
+.plate:before{left:8%}.plate:after{right:7%;transform:rotate(30deg)}
+.envelope{position:absolute;left:22%;bottom:12%;width:30%;height:32%;border-radius:3px;background:linear-gradient(32deg,#dac5a6,transparent 50%),#f7e9d1;transform:rotate(-8deg);box-shadow:0 3px 8px #38273488}
+.flap{position:absolute;inset:0;background:#ead4b6;clip-path:polygon(0 0,100% 0,50% 68%);transform-origin:top;transition:transform .65s}
+.seal{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:clamp(17px,5vw,25px);transition:opacity .3s}
+.open .tv{background:linear-gradient(145deg,#839eb5,#d8d0bb 55%,#a7bacc);box-shadow:0 0 40px #dce5ed55;transition:background .8s,box-shadow 1s}
+.open .steam{animation:rise 2.8s ease-out infinite}
+.open .flap{transform:perspective(220px) rotateX(155deg)}
+.open .seal{opacity:0}
+@keyframes rise{0%{opacity:0;transform:translateY(4px) rotate(14deg)}35%{opacity:.7}100%{opacity:0;transform:translateY(-13px) rotate(-12deg)}}
+button{position:absolute;inset:0;width:100%;border:0;background:transparent;cursor:pointer;color:#fff4db;font:italic clamp(18px,5vw,24px) Georgia,serif}
+button span{position:absolute;right:6%;top:18%;background:#27384d;padding:7px 12px;border:1px solid #c8b18b;border-radius:20px;box-shadow:0 2px 6px #0003}
+button:focus-visible,article:focus-visible{outline:3px solid #eec275;outline-offset:-3px}
+article{position:relative;width:min(94%,400px);margin:-4% auto 5px;padding:15px clamp(13px,5vw,28px);background:#fff3dc;border:4px double #b7a28b;box-shadow:0 6px 15px #10162470;animation:unfold .65s ease-out both}
+@keyframes unfold{from{transform:translateY(12px);opacity:0}}
+h1{font:italic 24px Georgia,serif;color:#334e70;margin:0 0 7px}
+p{margin:0;font:clamp(17px,4.7vw,21px)/1.4 Baskerville,Georgia,serif}
+p+p{color:#2d496d;margin-top:8px;font-style:italic}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}.open .steam{opacity:.55}}
+</style>
+</head>
+<body><main>
+<div class="room">
+<div aria-hidden="true"><div class="tv"></div><div class="sofa"></div><div class="blanket"></div><div class="bottle"></div><div class="table"></div><div class="cup"><i class="steam"></i></div><div class="plate"></div><div class="envelope"><i class="flap"></i><span class="seal">💙</span></div></div>
+<button type="button" aria-controls="invito" aria-label="Solo per te, apri il biglietto con il cuore blu"><span>Solo per te</span></button>
+</div>
+<article id="invito" hidden tabindex="-1">
+<h1>Solo per te</h1>
+<p>Una serata sul divano, un film da scegliere insieme, una coperta da dividerci, la borsa dell’acqua calda, una camomilla e qualche dolcetto.</p>
+<p>Tu scegli il film. Io preparo tutto. 💙</p>
+</article>
+</main><script>
+const opener=document.querySelector('button');
+const invitation=document.querySelector('#invito');
+opener.addEventListener('click',()=>{
+  opener.hidden=true;
+  document.querySelector('.room').classList.add('open');
+  invitation.hidden=false;
+  invitation.focus();
+});
+</script></body></html>

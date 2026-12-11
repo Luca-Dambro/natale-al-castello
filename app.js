@@ -316,6 +316,22 @@ async function reveal(day,title,buttons=[]) {
         }catch{}
       },{signal:request.signal});
     }
+    if(day===11){
+      const key='natale-2026:ramo-11';
+      window.addEventListener('message',event=>{
+        if(event.source!==frame.contentWindow||!frame.isConnected)return;
+        try{
+          if(event.data?.type==='leggi-ramo-11'){
+            const saved=localStorage.getItem(key);
+            if(['0','1','2'].includes(saved)){
+              frame.contentWindow.postMessage({type:'ramo-11-salvato',branch:Number(saved)},'*');
+            }
+          }else if(event.data?.type==='salva-ramo-11' && [0,1,2].includes(event.data.branch)){
+            localStorage.setItem(key,String(event.data.branch));
+          }
+        }catch{}
+      },{signal:request.signal});
+    }
     frame.srcdoc=gift;
     $('sheet-body').replaceChildren(frame);
     record(day);

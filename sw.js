@@ -1,5 +1,5 @@
 const prefix='natale-castello:'+self.registration.scope+':';
-const edition='15';
+const edition='16';
 const cacheName=prefix+edition;
 const files=['./','./index.html','./app.js','./ricordo.js','./surprises.js','./time.js','./style.css','./sky.js','./assets/cieli.webp','./assets/sky-masks.webp','./assets/casa-albero-360.webp','./assets/casa-camino-360.webp','./cottage.js','./cottage.css','./lakeshore.js','./assets/riva.webp','./castle.js','./castle.css','./manifest.webmanifest','./assets/castello.jpg','./assets/viaggio.jpg','./snow-page.js','./walk-controls.js','./trail-world.js','./assets/waypoints.webp','./assets/scenery.webp','./assets/bosco.webp','./assets/giardino.webp','./assets/ponte.webp','./assets/galleria.webp','./assets/albero.webp','./assets/camino.webp','./assets/touch.png','./assets/icon-192.png','./assets/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(cacheName).then(c=>c.addAll(files.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));

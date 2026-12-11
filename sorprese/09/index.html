@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Posso rubarti un guanto?</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff0d3;--ink:#15263a;--red:#8e3043}
+body{margin:0;background:#112236;color:var(--cream);font-family:Baskerville,Georgia,serif}
+main{width:min(100%,560px);margin:auto;position:relative;overflow:hidden;background:#14283d}
+header{position:absolute;inset:0 0 auto;padding:12px 15px;z-index:1;pointer-events:none;background:linear-gradient(#0e2034ef,transparent)}
+h1{font-size:clamp(20px,5.8vw,31px);font-weight:normal;font-style:italic;line-height:1.04;margin:0;text-shadow:0 2px 6px #0e2034}
+canvas{display:block;width:100%;aspect-ratio:420/285;touch-action:pan-y}
+main[data-mode="draw"] canvas{touch-action:none;cursor:crosshair}
+main[data-mode="secret"] canvas{cursor:pointer}
+footer{padding:10px 15px 13px;border-top:1px solid #c9ab754f;text-align:center;background:#182b3c}
+#caption{font-size:clamp(16px,4.6vw,20px);line-height:1.25;margin:0 auto 8px;max-width:38ch;text-wrap:pretty}
+button{border:1px solid #dcb783;background:var(--red);color:var(--cream);min-height:44px;padding:8px 18px;font:italic 18px Georgia,serif;border-radius:4px;cursor:pointer}
+button:focus-visible,article:focus-visible{outline:2px solid #f9cb75;outline-offset:-3px}
+#action.tag{background:#ffedc9;color:#742936;border:2px dashed #aa765a;transform:rotate(-2deg);border-radius:8px 2px 2px 8px}
+article{position:relative;width:min(100%,360px);margin:4px auto;padding:16px 13px;color:#452e35;background:#f8eaca;border:2px dashed #af7965;box-shadow:0 2px 8px #101e2d;font-size:clamp(17px,4.8vw,21px);line-height:1.38;animation:turn .55s both}
+article p{margin:0 0 8px}article strong{color:#812f42;font-style:italic;font-weight:normal}
+#secret{background:transparent;border:0;font:italic 15px Georgia,serif;color:#f5dcad;text-decoration:underline;text-underline-offset:4px}
+@keyframes turn{from{transform:perspective(450px) rotateY(-78deg);opacity:.2}}
+@media(prefers-reduced-motion:reduce){article{animation:none}}
+</style></head>
+<body><main data-mode="intro">
+<header><h1>Posso rubarti un guanto?</h1></header>
+<canvas width="840" height="570" aria-label="Piazza innevata di notte, con un pupazzo dalla lunga sciarpa rossa sotto un lampione."></canvas>
+<footer><p id="caption" aria-live="polite">«Mi disegni una strada? Non vedo un granché, ho il naso un po’ troppo lungo.»</p>
+<button id="action" type="button">Prendi il guanto</button>
+<article id="letter" hidden tabindex="-1"><p>Amore, con il senso dell’orientamento di questo pupazzo, probabilmente farei anch’io tre giri della piazza.</p><p>Ma alla fine mi troveresti lì, seduto accanto a te, a chiederti se hai freddo.</p><strong>Vieni qua, che sotto la mia sciarpa c’è posto.</strong> ❤️</article>
+<button id="secret" type="button" hidden>Tocca i due pupazzi</button></footer>
+</main><script>
+'use strict';
+const main=document.querySelector('main'), canvas=document.querySelector('canvas'), c=canvas.getContext('2d');
+const caption=document.querySelector('#caption'), action=document.querySelector('#action'), letter=document.querySelector('#letter'), secret=document.querySelector('#secret');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=t=>t*t*(3-2*t);
+const mix=(a,b,t)=>a+(b-a)*t;
+const route=[{x:87,y:224}];
+let mode='intro', phaseTime=0,time=0,last=0, finger=null, distance=0, waypoint=1;
+let hero={...route[0]}, origin={...hero}, pan=0,zoom=1,lean=0,heading=1, lift=0, darkness=0, lastInk=0;
+function phase(next){mode=next;main.dataset.mode=next;phaseTime=0}
+function ellipse(x,y,rx,ry,col){c.fillStyle=col;c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);c.fill()}
+function stroke(pts,col,width){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=col;c.lineWidth=width;c.lineCap='round';c.lineJoin='round';c.stroke()}
+function poly(pts,col){c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill()}
+function glow(x,y,r,center){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,center);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+// A fixed seed keeps each lit window and each mark in the snow in place.
+let seed=91011;
+function random(){seed=(1664525*seed+1013904223)>>>0;return seed/4294967296}
+const village=document.createElement('canvas');village.width=820;village.height=285;
+function town(){
+ const v=village.getContext('2d');
+ const grad=v.createLinearGradient(0,0,0,285);grad.addColorStop(0,'#10233b');grad.addColorStop(.52,'#546782');grad.addColorStop(1,'#c7ced5');v.fillStyle=grad;v.fillRect(0,0,820,285);
+ for(let i=0;i<190;i++){v.globalAlpha=.22+random()*.55;v.fillStyle='#ffedcd';v.fillRect(random()*820,random()*104,1,1)}v.globalAlpha=1;
+ v.fillStyle='#f9e3b4';v.beginPath();v.arc(341,49,10,0,7);v.fill();
+ for(let i=-1;i<25;i++){
+  const x=i*38+random()*5,y=95+random()*20,w=30+random()*10,h=30+random()*27;
+  v.fillStyle=i%3?'#3c5068':'#524d61';v.fillRect(x,y,w,h);
+  v.fillStyle='#b8c5d3';v.beginPath();v.moveTo(x-3,y+1);v.lineTo(x+w*.58,y-12-random()*10);v.lineTo(x+w+3,y+1);v.fill();
+  for(let j=0;j<4;j++){v.fillStyle=random()>.35?'#efc490':'#677b8b';v.fillRect(x+6+(j%2)*13,y+6+Math.floor(j/2)*10,4,6)}
+ }
+ const snow=v.createLinearGradient(0,139,0,285);snow.addColorStop(0,'#b1bdcd');snow.addColorStop(.5,'#9dacbe');snow.addColorStop(1,'#d4d8dc');v.fillStyle=snow;
+ v.beginPath();v.moveTo(0,148);v.bezierCurveTo(170,121,285,163,435,141);v.bezierCurveTo(590,120,680,148,820,134);v.lineTo(820,285);v.lineTo(0,285);v.fill();
+ for(let i=0;i<4500;i++){v.fillStyle=random()>.5?'#ffffff26':'#52698121';v.fillRect(random()*820,155+random()*130,random()*2+.4,.7)}
+ for(let i=0;i<45;i++){const x=i*19;v.fillStyle='#4b5868';v.fillRect(x,138,2,13)}
+ v.fillStyle='#727d8a';v.fillRect(0,141,820,2);
+}
+town();
+const flakes=Array.from({length:64},()=>({x:random()*840,y:random()*285,r:.45+random()*1.15,s:7+random()*13}));
+function lamp(x,y,lit){
+ stroke([[x,y],[x,y-86]],'#293749',3.3);ellipse(x,y,5,2,'#445166');stroke([[x-6,y-91],[x-4,y-80],[x+4,y-80],[x+6,y-91]],'#2a3644',2);
+ if(lit>0){c.save();c.globalAlpha=lit;glow(x,y-86,58,'#ffd77f9c');glow(x,y-8,43,'#ffe7b577');c.restore()}
+ poly([[x-5,y-90],[x+5,y-90],[x+3,y-81],[x-3,y-81]],lit>.5?'#ffdda0':'#85909b');
+ poly([[x-8,y-91],[x,y-98],[x+8,y-91]],'#263546');
+}
+function bench(){
+ for(const x of [499,582])stroke([[x,189],[x-3,223]],'#34404a',4);
+ for(const y of [180,187,203]){stroke([[489,y],[591,y]],'#75594d',5);stroke([[489,y-2],[590,y-2]],'#dce0db',1.8)}
+}
+function mitten(x,y,rotation=0){
+ c.save();c.translate(x,y);c.rotate(rotation);ellipse(0,0,4.3,5.4,'#a6424d');ellipse(3.2,-1,2.1,2.6,'#a6424d');stroke([[-3,4],[2,4]],'#f6dcb1',1.8);c.restore();
+}
+function sphere(x,y,rx,ry){
+ const g=c.createRadialGradient(x-rx*.35,y-ry*.5,1,x,y,rx*1.35);g.addColorStop(0,'#fff8e6');g.addColorStop(.62,'#e3e5e0');g.addColorStop(1,'#98a9ba');ellipse(x,y,rx,ry,g);
+}
+function snowman(x,y,friend=false){
+ const seated=friend||['tag','secret','night'].includes(mode);
+ const look=friend?-1:heading;
+ c.save();c.translate(x,y);c.scale(look,1);c.rotate(friend?-.045:lean);
+ ellipse(0,0,18,3,'#485d762f');
+ if(!seated)for(const dx of [-8,7])stroke([[dx-4,0],[dx+3,0],[dx+6,-2]],'#526a79',1.5);
+ sphere(0,-12,16,15);sphere(0,-29,12,12);sphere(0,-46,10.8,10.7);
+ for(const y of [-27,-20])ellipse(2,y,1.3,1.3,'#52434a');
+ const waving=!friend&&(mode==='intro'||mode==='beckon'||lift>.3);
+ const handY=lift>.3?-57:waving?-48+Math.sin(time*4)*3:-28;
+ stroke([[-8,-31],[-16,-37],[-20,handY]],'#664b43',1.8);
+ stroke([[-16,-37],[-20,-37]],'#664b43',1.2);
+ stroke([[9,-32],[15,-29],[21,-34]],'#664b43',1.8);
+ if(friend){mitten(-20,-28,-.35);if(['tag','secret','night'].includes(mode)||(mode==='gift'&&phaseTime>1.3))mitten(21,-34,.4)}
+ else if(mode==='intro')mitten(21,-34,.4);
+ else if(mode==='draw'&&phaseTime<.75){const f=clamp(phaseTime/.75);c.save();c.globalAlpha=1-f;mitten(21+f*10,-34+f*11,.4+f);c.restore()}
+ else if(mode==='follow'||mode==='beckon')mitten(21,-34,.4);
+ const wink=!friend&&mode==='night'&&phaseTime<1.6;
+ if(wink)stroke([[3,-48],[6,-48]],'#443e42',1.4);else ellipse(4,-48,1.25,1.7,'#393b41');
+ poly([[6,-46],[friend?16:23,-44],[6,-42]],'#d48345');
+ ellipse(2,-42,2.3,1.4,'#e6b8aa');
+ if(friend){ellipse(0,-54,11,6,'#437075');stroke([[-10,-52],[9,-52]],'#679191',3);ellipse(-3,-61,3,3,'#eee0c0')}
+ else {c.save();c.translate(-1,-55);c.rotate(-.12-lift*.28);c.fillStyle='#313343';c.fillRect(-8,-11,15,12);c.fillStyle='#aa4a50';c.fillRect(-8,-3,15,3);stroke([[-13,0],[12,0]],'#2c3341',3);c.restore()}
+ stroke([[-8,-37],[1,-35],[9,-37]],friend?'#4c7879':'#ac3546',4.8);
+ if(!friend)stroke([[-6,-36],[-11,-29],[-10,-22]],'#bd4250',4);
+ c.restore();
+}
+function cue(text,button){caption.textContent=text;action.textContent=button||'';action.hidden=!button}
+function beginDraw(){phase('draw');cue('Traccia una strada sulla neve con il dito.','Disegna per me')}
+function addPoint(x,y){
+ x=clamp(x,16,399);y=clamp(y,158,266);
+ const prev=route[route.length-1],len=Math.hypot(x-prev.x,y-prev.y);
+ if(len<2||distance>=260)return;
+ const step=Math.min(len,260-distance);
+ route.push({x:prev.x+(x-prev.x)*step/len,y:prev.y+(y-prev.y)*step/len});distance+=step;
+}
+function ink(e){const r=canvas.getBoundingClientRect();addPoint((e.clientX-r.left)*420/r.width,(e.clientY-r.top)*285/r.height);lastInk=time}
+canvas.onpointerdown=e=>{
+ if(mode==='secret'){const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*420/r.width,y=(e.clientY-r.top)*285/r.height;if(x>105&&x<295&&y>95&&y<225)finish();return}
+ if(mode!=='draw'||finger!==null)return;
+ finger=e.pointerId;canvas.setPointerCapture(finger);ink(e);
+};
+canvas.onpointermove=e=>{if(mode==='draw'&&e.pointerId===finger)ink(e)};
+canvas.onlostpointercapture=()=>{finger=null};
+function skate(dt){
+ let remaining=dt*97;
+ while(waypoint<route.length&&remaining>0){
+  const to=route[waypoint],dx=to.x-hero.x,dy=to.y-hero.y,len=Math.hypot(dx,dy);
+  if(len<.1){waypoint++;continue}
+  const step=Math.min(len,remaining);hero.x+=dx*step/len;hero.y+=dy*step/len;remaining-=step;
+  if(Math.abs(dx)>2){const dir=Math.sign(dx);if(heading!==dir)lift=1;heading=dir}
+  lean=mix(lean,dx/len*.15,.22);
+  if(step===len)waypoint++;
+ }
+ if(waypoint===route.length&&(distance>=230||(distance>=95&&finger===null&&time-lastInk>.4))){
+  origin={...hero};heading=1;phase('beckon');cue('Si è fermato… ti fa cenno di seguirlo.','Seguilo');
+ }
+}
+function follow(){
+ phase('follow');cue('C’è qualcuno sulla panchina…');heading=1;
+}
+function showTag(){
+ phase('tag');cue('Dalla sciarpa spunta una piccola etichetta.','Guarda sul retro');action.classList.add('tag');
+ canvas.setAttribute('aria-label','Due pupazzi sulla panchina sotto la stessa sciarpa rossa.');
+}
+function finish(){
+ if(mode!=='secret')return;phase('night');secret.hidden=true;cue('Un occhiolino. Poi, soltanto voi due e la neve.');canvas.scrollIntoView({block:'nearest'});
+}
+action.onclick=()=>{
+ if(mode==='intro')beginDraw();
+ else if(mode==='draw'){
+  const p=route[route.length-1];const dir=p.x>215?-1:1;
+  for(let n=1;n<=60;n++)addPoint(p.x+dir*n*4,p.y+Math.sin(n/8)*23);
+  lastInk=time;finger=null;
+ }else if(mode==='beckon')follow();
+ else if(mode==='tag'){
+  phase('secret');action.hidden=true;caption.textContent='';letter.hidden=false;secret.hidden=false;letter.focus();
+ }
+};
+secret.onclick=finish;
+function render(){
+ c.setTransform(canvas.width/420,0,0,canvas.height/285,0,0);c.clearRect(0,0,420,285);
+ c.save();c.scale(zoom,zoom);c.translate(-pan,0);c.drawImage(village,0,0);
+ // Extend the near snowbank into the frame as the camera pulls back.
+ c.fillStyle='#d4d8dc';c.fillRect(0,284,820,60);
+ c.fillStyle='#c2ccd5';c.beginPath();c.moveTo(0,330);c.bezierCurveTo(250,279,450,330,820,273);c.lineTo(820,345);c.lineTo(0,345);c.fill();
+ lamp(64,206,1);lamp(601,208,1-darkness);bench();
+ // Twin skate marks stay behind; the scarf follows only the last few turns.
+ if(waypoint>1){c.beginPath();c.moveTo(route[0].x,route[0].y);for(let n=1;n<waypoint;n++)c.lineTo(route[n].x,route[n].y);c.lineTo(hero.x,hero.y);c.strokeStyle='#768ba27a';c.lineWidth=2;c.stroke()}
+ if(mode==='draw'&&waypoint<route.length){c.save();c.setLineDash([2,4]);stroke([[hero.x,hero.y],...route.slice(waypoint).map(p=>[p.x,p.y])],'#fdf1cf',2);c.restore()}
+ if(['draw','beckon','follow'].includes(mode)){
+  const tail=[[hero.x-5*heading,hero.y-34]];let left=58,px=hero.x,py=hero.y;
+  for(let n=waypoint-1;n>=0&&left>0;n--){const p=route[n],len=Math.hypot(p.x-px,p.y-py);if(len<1)continue;const f=Math.min(1,left/len);px=mix(px,p.x,f);py=mix(py,p.y,f);left-=len*f;tail.push([px,py-8-left*.35])}
+  stroke(tail,'#992e42',4);
+ }
+ snowman(558,204,true);snowman(hero.x,hero.y);
+ if(mode==='gift'&&phaseTime<1.3){const t=ease(clamp(phaseTime/1.3));mitten(mix(525,537,t),169-Math.sin(t*Math.PI)*9)}
+ if(['gift','tag','secret','night'].includes(mode)){
+  const f=mode==='gift'?clamp((phaseTime-1.3)/1.3):1;
+  if(f>0){const ribbon=[[498,168],[508,171],[519,174],[529,177],[540,175],[551,170],[563,168],[569,176],[572,189]];
+   stroke(ribbon.slice(0,Math.max(2,Math.ceil(f*ribbon.length))),'#a92e43',5);
+   if(f===1){poly([[567,184],[577,182],[580,191],[570,193]],'#f8e4b7');dotTag()}}
+ }
+ c.restore();
+ if(darkness){c.fillStyle='rgba(12,25,48,'+darkness*.43+')';c.fillRect(0,0,420,285)}
+ for(const flake of flakes){const y=(flake.y+time*flake.s)%285,x=((flake.x+Math.sin(time*.4+flake.y)*5-pan*.35)%430+430)%430;ellipse(x,y,flake.r,flake.r,'#f8f2e4ae')}
+}
+function dotTag(){ellipse(568,184,1,1,'#dcc596')}
+function tick(now){
+ const dt=last?Math.min(.08,(now-last)/1000):0;last=now;time+=dt;phaseTime+=dt;
+ lift=Math.max(0,lift-dt*1.3);
+ if(mode==='draw')skate(dt*(reduced?3:1));
+ if(mode==='follow'){
+  const f=ease(clamp(phaseTime/(reduced ? .35 : 3.3)));pan=mix(0,304,f);zoom=mix(1,.86,f);
+  hero.x=mix(origin.x,506,f);hero.y=mix(origin.y,204,f)-Math.sin(f*Math.PI)*9;lean=Math.sin(f*Math.PI)*.11;
+  if(f===1)phase('gift');
+ }
+ if(mode==='gift'&&phaseTime>(reduced ? .15 : 2.9))showTag();
+ if(mode==='night')darkness=ease(clamp((phaseTime-.7)/1.2));
+ render();requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script></body></html>
